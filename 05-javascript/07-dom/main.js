@@ -101,3 +101,8 @@ addButton.addEventListener("click", (event) => {
   event.preventDefault();
   createTodo();
 });
+
+
+const text = "hello world";
+
+console.log(text.split(","));

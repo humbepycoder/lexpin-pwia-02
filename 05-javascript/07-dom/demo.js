@@ -41,3 +41,12 @@ addToDoBtn.addEventListener("click", function (event) {
 
   newToDoInput.value = "";
 });
+
+
+
+
+
+
+
+
+
