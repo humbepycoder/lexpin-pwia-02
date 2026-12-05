@@ -160,9 +160,9 @@
 //   console.log("Operation finished");
 // });
 
-function getUserPromise() {
-  return Promise.resolve({ id: 1, name: "Gabriel" });
-}
+// function getUserPromise() {
+//   return Promise.resolve({ id: 1, name: "Gabriel" });
+// }
 
 // function getOrdersPromise(userId) {
 //   return Promise.resolve([
@@ -189,35 +189,35 @@ function getUserPromise() {
 // fetch
 // The fetch API is used to make network requests and returns a promise.
 
-const JSON_PLACEHOLDER_URL = "https://jsonplaceholder.typicode.com";
+// const JSON_PLACEHOLDER_URL = "https://jsonplaceholder.typicode.com";
 
-const USERS_URL = `${JSON_PLACEHOLDER_URL}/users`;
-const POSTS_URL = `${JSON_PLACEHOLDER_URL}/posts`;
+// const USERS_URL = `${JSON_PLACEHOLDER_URL}/users`;
+// const POSTS_URL = `${JSON_PLACEHOLDER_URL}/posts`;
 
-// const users = fetch(USERS_URL)
-//   .then((response) => {
-//     return response.json();
+// // const users = fetch(USERS_URL)
+// //   .then((response) => {
+// //     return response.json();
+// //   })
+// //   .then((data) => console.log(data))
+// //   .catch((error) => console.error(error));
+
+// const users = fetch(USERS_URL);
+// const posts = fetch(POSTS_URL);
+
+// const promises = [users, posts];
+
+// Promise.all(promises)
+//   .then((responses) => {
+//     return Promise.all(responses.map((response) => response.json()));
 //   })
-//   .then((data) => console.log(data))
-//   .catch((error) => console.error(error));
-
-const users = fetch(USERS_URL);
-const posts = fetch(POSTS_URL);
-
-const promises = [users, posts];
-
-Promise.all(promises)
-  .then((responses) => {
-    return Promise.all(responses.map((response) => response.json()));
-  })
-  .then((data) => {
-    const [usersData, postsData] = data;
-    console.log("Users:", usersData[0]);
-    console.log("Posts:", postsData[0]);
-  })
-  .catch((error) => {
-    console.error(error);
-  });
+//   .then((data) => {
+//     const [usersData, postsData] = data;
+//     console.log("Users:", usersData[0]);
+//     console.log("Posts:", postsData[0]);
+//   })
+//   .catch((error) => {
+//     console.error(error);
+//   });
 
 /**
  * Promises Statics methods
@@ -251,3 +251,24 @@ Promise.all(promises)
  */
 
 const URL = "https://jsonplaceholder.typicode.com/users";
+
+const userss = fetch(URL);
+
+userss
+.then((us) => {
+  const response = us.json();
+
+  return response;
+
+})
+.then((convertir) => {
+    const filtrar = convertir.filter(
+      (usuario) => usuario.address.city === "Gwenborough");
+
+    filtrar.forEach((usuario) => {
+      console.log(usuario.name, usuario.email);
+    });
+}).catch((error) => {
+  console.error(error);
+});
+

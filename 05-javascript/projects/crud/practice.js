@@ -51,45 +51,86 @@
 // });
 // });
 
-function boilWater(callback) {
-  setTimeout(() => {
-    callback();
-  }, 2000);
-}
+// function boilWater(callback) {
+//   setTimeout(() => {
+//     callback();
+//   }, 2000);
+// }
 
-function grindCoffee(callback) {
-  setTimeout(() => {
-    callback();
-  }, 1500);
-}
+// function grindCoffee(callback) {
+//   setTimeout(() => {
+//     callback();
+//   }, 1500);
+// }
 
-function serveCoffee(callback) {
-  setTimeout(() => {
-    callback();
-  }, 1000);
-}
+// function serveCoffee(callback) {
+//   setTimeout(() => {
+//     callback();
+//   }, 1000);
+// }
 
-boilWater(() => {
-  console.log("Agua hervida.");
+// boilWater(() => {
+//   console.log("Agua hervida.");
 
-  grindCoffee(() => {
-    console.log("Café molido.");
+//   grindCoffee(() => {
+//     console.log("Café molido.");
 
-    serveCoffee(() => {
-      console.log("Café listo para tomar.");
-    });
+//     serveCoffee(() => {
+//       console.log("Café listo para tomar.");
+//     });
+//   });
+// });
+
+// boilWater()                          // llamada 1 (arranca ya)
+//   .then(() => {
+//     console.log("Agua hervida.");
+//     return grindCoffee();            // llamada 2 (se hace cuando termina la 1)
+//   })
+//   .then(() => {
+//     console.log("Café molido.");
+//     return serveCoffee();            // llamada 3 (se hace cuando termina la 2)
+//   })
+//   .then(() => {
+//     console.log("Café listo.");
+//   });
+
+function paso1(valor) {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      const resultado = valor + 1;
+      resolve(resultado); // Resuelve la promesa con este valor
+    }, 1000);
   });
-});
+}
 
-boilWater()                          // llamada 1 (arranca ya)
-  .then(() => {
-    console.log("Agua hervida.");
-    return grindCoffee();            // llamada 2 (se hace cuando termina la 1)
+function paso2(valor) {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      const resultado = valor * 2;
+      resolve(resultado);
+    }, 1000);
+  });
+}
+
+function paso3(valor) {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      const resultado = valor + 10;
+      resolve(resultado);
+    }, 1000);
+  });
+}
+
+paso1(5)
+  .then((res1) => {
+    return paso2(res1); // El return pasa la promesa al siguiente .then()
   })
-  .then(() => {
-    console.log("Café molido.");
-    return serveCoffee();            // llamada 3 (se hace cuando termina la 2)
+  .then((res2) => {
+    return paso3(res2);
   })
-  .then(() => {
-    console.log("Café listo.");
+  .then((res3) => {
+    console.log("Listo:", res3); // (5 + 1) * 2 + 10 = 22
+  })
+  .catch((error) => {
+    console.error("Algo falló en algún paso:", error);
   });
